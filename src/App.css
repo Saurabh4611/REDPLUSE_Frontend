@@ -1,42 +1,192 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+
+/* ---------- Global Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ---------- Body Background ---------- */
+body {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background-image: url("/images/peoples.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding-top: 120px; /* To prevent content being hidden behind navbar */
+  padding-left: 30%;
+   
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* ---------- Root ---------- */
+#root {
+  min-height: 100vh;
+  text-align: center;
+  
+  overflow-x: hidden;
+
 }
 
-.card {
-  padding: 2em;
+/* ---------- Navbar ---------- */
+.navbar {
+  position: fixed;      /* 👈 Makes navbar sticky */
+  top: 0; 
+  left : 0 ;               /* 👈 Stick to top */
+  
+  width: 100%;
+  height: 70px;
+  z-index: 1000;         /* 👈 Stay above other content */
+  
+  background-color: rgba(0, 0, 0, 0.6); /* optional transparency */
+  backdrop-filter: blur(6px);           /* optional glass effect */
+
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between; /* logo left, buttons right */
+  align-items: center;
 }
 
-.read-the-docs {
-  color: #888;
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+}
+
+/* ---------- Navbar Buttons ---------- */
+.nav-btn {
+  background-color: white;
+  border: 1px solid rgba(215, 10, 10, 0.94);
+  color: rgba(215, 10, 10, 0.94);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background-color: rgba(215, 10, 10, 0.94);
+  color: white;
+}
+
+/* ---------- Login & Signup Layout ---------- */
+.log,
+.signup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 70px);
+}
+
+/* ---------- Form Box ---------- */
+.form-box {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  border-radius: 8px;
+  width: 350px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Form Fields ---------- */
+.username,
+.password,
+.signup-form {
+  display: flex;
+  flex-direction: column ;
+  margin-bottom: 1rem;
+  text-align: left;
+  color: #333;
+}
+
+/* ---------- Input ---------- */
+input {
+  padding: 0.6rem;
+  font-size: 16px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+/* ---------- Submit Button ---------- */
+.submit-button {
+  margin-top: 1rem;
+  background-color: transparent;
+ ;
+  padding: 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.submit-button:hover {
+  background-color: rgba(215, 10, 10, 0.94);
+  color: white;
+}
+
+.nav-logo {
+ width: 120px;
+ cursor: pointer;
+}
+
+h1 {
+  color: rgba(247, 4, 4, 0.819);
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+p {
+  margin-top: 1rem;
+  color: #660303;
+  font-size: 20px;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.Admin h1 {
+  color: rgba(22, 7, 7, 0.819);
+  text-shadow: 2px 2px 6px rgb(250, 234, 234);
+   padding-top: 0px; /* To prevent content being hidden behind navbar */
+  padding-left: 0%;
+
+  
+}
+
+.Admin p {
+  color: #3b0a0a;
+  font-size: 18px;
+  text-shadow: 2px 2px 6px rgba(243, 222, 222, 0.096);
+}
+
+.HelperList {
+  margin-top: 3rem;
+  text-align: left;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.9);
+  
+}
+.Helperhead{
+  background-color: rgba(215, 10, 10, 0.94);
+  color: white;
+  padding: 0.5rem;
+  font-size: 18px;
+}
+.Helperbody{
+  padding: 1rem;
+  color: black;
+}
+.helperdelete
+{
+  background-color: white;
+  border: 1px solid rgba(215, 10, 10, 0.94);
+  color: rgba(215, 10, 10, 0.94);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.helperdelete:hover{
+  background-color: rgba(215, 10, 10, 0.94);
+  color: white;
 }

@@ -6,7 +6,7 @@ const Signup = () => {
         name: "",
         email: "",
         password: "",
-        blood_type: "",
+        bloodType: "",
         phone: "",
         role: ""
     })
@@ -14,27 +14,63 @@ const Signup = () => {
     const handlechange = (e) => {
         let{name,value} = e.target;
         setFormDATA({...formDATA,[name]:value})
-    }
+       
+    } 
 
     const handlesubmit = (e) => {
         e.preventDefault();
-      signup(formDATA).then((res)=>console.log("Signup successful",res))
+      signup(formDATA).then((res)=>
+        {console.log("Signup successful",res)
+        alert("Signup successful")
+        })
+     
+    
       .catch((err)=>console.log("Error during signup:",err))
     }
 
 
   return (
-    <div>
+    <div className='form-box'>
       <form onSubmit={handlesubmit}>
+        <div className='signup-form'>
           Enter Name : <input type="text" name="name" value={formDATA.name} onChange={handlechange} /> <br />
           Enter Email : <input type="email" name="email" value={formDATA.email} onChange={handlechange} /> <br />
           Enter password : <input type="password" name="password" value={formDATA.password} onChange={handlechange} /> <br />
-          Enter bloodtype : <input type="text" name="bloodtype" value={formDATA.bloodtype} onChange={handlechange} /> <br />
+         
+         
+         
+          <label>Select Bloodtype</label>
+          <select value={formDATA.bloodType} onChange={handlechange} name="bloodType">
+            <option value="">--Select Bloodtype--</option>
+            <option value="A+">A+</option>
+            <option value="B+">B+</option>
+            <option value="AB+">AB+</option>
+            <option value="O+">O+</option>
+            <option value="A-">A-</option>
+            <option value="B-">B-</option>
+            <option value="AB-">AB-</option>
+            <option value="O-">O-</option>
+            
+          </select>
           Enter phone : <input type="text" name="phone" value={formDATA.phone} onChange={handlechange} /> <br />
-          Enter role : <input type="text" name="role" value={formDATA.role} onChange={handlechange} />
-            <input type="submit" value="Signup" />
+         
+         
+         
+         
+          <label>Select Role</label>
+          <select value={formDATA.role} onChange={handlechange} name="role">
+            <option value="">--Select Role--</option>
+            <option value="helper">Helper</option>
+            <option value="admin">Admin</option>
+            <option value="Patient">Patient</option>
+            
+          </select>
+          </div>
+          <div className='submit-button'>
+            <button type="submit">Submit</button></div>
       </form>
-    </div>
+      </div>
+    
   )
 }
 
